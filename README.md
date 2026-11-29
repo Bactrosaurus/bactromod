@@ -2,6 +2,9 @@
 
 BactroMod is a client-side Fabric mod for visual clarity and quality-of-life tweaks. It injects all behavior changes through **Mixins**, which means there is no server-side component.
 
+> [!WARNING]
+> **Official Distribution Only:** BactroMod is **only** officially distributed on [Modrinth](https://modrinth.com/mod/bactromod) (and built from source in this GitHub repository). Any uploads on CurseForge or other third-party sites are unauthorized and may contain malicious code — do not download them.
+
 ## ✨ Features
 
 | Feature                         | Description                                                                                           |
@@ -33,7 +36,7 @@ BactroMod settings can be changed in-game or edited directly in the config file.
 ## 📦 Installation
 
 1. Install **Fabric Loader** and **Fabric API** for Minecraft.
-2. Place the BactroMod `.jar` into your Minecraft `mods/` folder.
+2. Download the BactroMod `.jar` from [Modrinth](https://modrinth.com/mod/bactromod) and place it into your Minecraft `mods/` folder.
 3. Launch Minecraft with the Fabric profile.
 
 ## 🛠️ Development
