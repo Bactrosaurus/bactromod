@@ -2,8 +2,9 @@
 
 BactroMod is a client-side Fabric mod for visual clarity and quality-of-life tweaks. It injects all behavior changes through **Mixins**, which means there is no server-side component.
 
-> [!WARNING]
-> BactroMod is **only** officially distributed on [Modrinth](https://modrinth.com/mod/bactromod) (and built from source in this GitHub repository). Any uploads on CurseForge or other third-party sites are unauthorized and may contain malicious code, do not download them.
+> ⚠️ **Warning**
+>
+> BactroMod is **only** officially distributed on [Modrinth](https://modrinth.com/mod/bactromod) (and built from source on [GitHub](https://github.com/Bactrosaurus/bactromod)). Any uploads on CurseForge or other third-party sites are unauthorized and may contain malicious code, do not download them.
 
 ## ✨ Features
 
