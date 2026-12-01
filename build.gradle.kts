@@ -12,7 +12,14 @@ base {
 }
 
 repositories {
-    maven("https://maven.terraformersmc.com/releases/")
+    exclusiveContent {
+        forRepository {
+            maven("https://maven.terraformersmc.com/releases/")
+        }
+        filter {
+            includeGroup("com.terraformersmc")
+        }
+    }
 }
 
 dependencies {
