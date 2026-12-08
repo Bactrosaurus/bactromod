@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-BactroMod is a single Gradle/Loom project: a client-only Fabric mod for Minecraft 26.4 (currently built against snapshots). Behavior runs through Mixins; there is no Fabric `client` entrypoint or server component. Fabric API is required; ModMenu is optional and its adapter is the only declared Java entrypoint.
+BactroMod is a single Gradle/Loom project: a client-only Fabric mod for Minecraft 26.4. Behavior runs through Mixins; there is no Fabric `client` entrypoint or server component. Fabric API is required; ModMenu is optional and its adapter is the only declared Java entrypoint.
 
 Java sources live in `src/main/java/de/daniel/bactromod/`. Resources live in `src/main/resources/`: `fabric.mod.json` declares dependencies/entrypoints, `bactromod.mixins.json` registers injections, and `assets/bactromod/` contains the icon and translations.
 
