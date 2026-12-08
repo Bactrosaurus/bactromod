@@ -2,9 +2,9 @@ rootProject.name = "bactromod"
 
 pluginManagement {
     repositories {
+        maven("https://maven.fabricmc.net/")
         mavenCentral()
         gradlePluginPortal()
-        maven("https://maven.fabricmc.net/")
     }
 
     plugins {

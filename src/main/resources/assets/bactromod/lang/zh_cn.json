@@ -2,9 +2,15 @@
   "bactromod.options.title": "BactroMod 设置",
   "bactromod.options.search": "搜索…",
 
+  "bactromod.options.category.lighting": "光照",
+  "bactromod.options.category.fog": "迷雾",
+  "bactromod.options.category.overlays_and_items": "遮罩与物品",
+  "bactromod.options.category.other": "其他",
+
   "bactromod.options.itemScalingFactors": "物品缩放",
   "bactromod.options.itemScalingFactors.desc": "调整第一人称视角下各个手持物品的大小，使其少遮挡屏幕。",
   "bactromod.options.itemScalingFactors.itemDesc": "%s的第一人称缩放比例。",
+  "bactromod.options.itemScalingFactors.resetAll": "全部重置",
 
   "bactromod.options.gammaMultiplier": "亮度增强",
   "bactromod.options.gammaMultiplier.desc": "控制世界的额外亮度。1 使用原版光照，15 提供最大亮度。",
@@ -50,6 +56,12 @@
 
   "bactromod.options.totemOverlayPercentSize": "不死图腾特效大小",
   "bactromod.options.totemOverlayPercentSize.desc": "调整不死图腾生效时显示的特效大小。100 保持原版大小。",
+
+  "bactromod.options.spyglassOverlay": "望远镜遮罩",
+  "bactromod.options.spyglassOverlay.desc": "显示或隐藏使用望远镜时的黑色边框遮罩。",
+
+  "bactromod.options.elderGuardianOverlay": "远古守卫者特效",
+  "bactromod.options.elderGuardianOverlay.desc": "显示或隐藏受到挖掘疲劳效果时出现的远古守卫者幻影。",
 
   "modmenu.summaryTranslation.bactromod": "一个轻量的客户端模组，提供实用的视觉与游戏体验调整。",
   "modmenu.descTranslation.bactromod": "一个轻量的客户端模组，提供实用的视觉与游戏体验调整。"

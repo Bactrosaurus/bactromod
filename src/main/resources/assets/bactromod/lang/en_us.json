@@ -2,9 +2,15 @@
   "bactromod.options.title": "BactroMod Settings",
   "bactromod.options.search": "Search...",
 
+  "bactromod.options.category.lighting": "Lighting",
+  "bactromod.options.category.fog": "Fog",
+  "bactromod.options.category.overlays_and_items": "Overlays & Items",
+  "bactromod.options.category.other": "Other",
+
   "bactromod.options.itemScalingFactors": "Item Scaling",
   "bactromod.options.itemScalingFactors.desc": "Adjusts the size of individual items held in first person so they cover less of the screen.",
   "bactromod.options.itemScalingFactors.itemDesc": "First-person scale for %s.",
+  "bactromod.options.itemScalingFactors.resetAll": "Reset All",
 
   "bactromod.options.gammaMultiplier": "Brightness Boost",
   "bactromod.options.gammaMultiplier.desc": "Controls additional world brightness. 1 uses vanilla lighting; 15 provides maximum brightness.",
@@ -50,6 +56,12 @@
 
   "bactromod.options.totemOverlayPercentSize": "Totem Overlay Size",
   "bactromod.options.totemOverlayPercentSize.desc": "Scales the Totem of Undying animation shown after a totem saves you. 100 keeps the vanilla size.",
+
+  "bactromod.options.spyglassOverlay": "Spyglass Overlay",
+  "bactromod.options.spyglassOverlay.desc": "Shows or hides the black border overlay while looking through a spyglass.",
+
+  "bactromod.options.elderGuardianOverlay": "Elder Guardian Overlay",
+  "bactromod.options.elderGuardianOverlay.desc": "Shows or hides the Elder Guardian ghost overlay triggered when receiving Mining Fatigue.",
 
   "modmenu.summaryTranslation.bactromod": "A lightweight client-side mod with useful visual and gameplay tweaks.",
   "modmenu.descTranslation.bactromod": "A lightweight client-side mod with useful visual and gameplay tweaks."

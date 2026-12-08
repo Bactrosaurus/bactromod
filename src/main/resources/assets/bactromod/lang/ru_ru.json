@@ -2,9 +2,15 @@
   "bactromod.options.title": "Настройки BactroMod",
   "bactromod.options.search": "Поиск...",
 
+  "bactromod.options.category.lighting": "Освещение",
+  "bactromod.options.category.fog": "Туман",
+  "bactromod.options.category.overlays_and_items": "Наложения и предметы",
+  "bactromod.options.category.other": "Прочее",
+
   "bactromod.options.itemScalingFactors": "Масштаб предметов",
   "bactromod.options.itemScalingFactors.desc": "Настраивает размер отдельных предметов в руке от первого лица, чтобы они меньше закрывали экран.",
   "bactromod.options.itemScalingFactors.itemDesc": "Масштаб предмета «%s» от первого лица.",
+  "bactromod.options.itemScalingFactors.resetAll": "Сбросить всё",
 
   "bactromod.options.gammaMultiplier": "Усиление яркости",
   "bactromod.options.gammaMultiplier.desc": "Управляет дополнительной яркостью мира. 1 использует обычное освещение, а 15 — максимальную яркость.",
@@ -24,7 +30,7 @@
   "bactromod.options.lavaFog": "Туман в лаве",
   "bactromod.options.lavaFog.desc": "Показывает или скрывает туман при погружении в лаву.",
 
-  "bactromod.options.powderSnowFog": "Туман в рыхлом снеге",
+  "bactromod.options.powderSnowFog": "Туман в рыхлом снегу",
   "bactromod.options.powderSnowFog.desc": "Показывает или скрывает туман при нахождении в рыхлом снегу.",
 
   "bactromod.options.blindnessFog": "Туман от слепоты",
@@ -40,7 +46,7 @@
   "bactromod.options.atmosphericFog.desc": "Показывает или скрывает атмосферный туман.",
 
   "bactromod.options.fixShieldRiptideTrident": "Щит при рывке с трезубцем",
-  "bactromod.options.fixShieldRiptideTrident.desc": "Исправляет положение щита во второстепенной руке во время рывка с трезубцем, зачарованным на «Тягун».",
+  "bactromod.options.fixShieldRiptideTrident.desc": "Исправляет положение щита во второй руке во время рывка с трезубцем, зачарованным на «Тягун».",
 
   "bactromod.options.ignoreOpGamemodeSwitcher": "F3+F4 без полномочий",
   "bactromod.options.ignoreOpGamemodeSwitcher.desc": "Позволяет открывать и использовать переключатель режима игры по F3+F4 без необходимых полномочий.",
@@ -50,6 +56,12 @@
 
   "bactromod.options.totemOverlayPercentSize": "Размер анимации тотема",
   "bactromod.options.totemOverlayPercentSize.desc": "Изменяет размер анимации тотема бессмертия, которая появляется после спасения тотемом. 100 сохраняет обычный размер.",
+
+  "bactromod.options.spyglassOverlay": "Рамка подзорной трубы",
+  "bactromod.options.spyglassOverlay.desc": "Показывает или скрывает чёрную рамку при использовании подзорной трубы.",
+
+  "bactromod.options.elderGuardianOverlay": "Эффект древнего стража",
+  "bactromod.options.elderGuardianOverlay.desc": "Показывает или скрывает призрачный образ древнего стража при получении эффекта утомления.",
 
   "modmenu.summaryTranslation.bactromod": "Лёгкий клиентский мод с полезными визуальными и игровыми улучшениями.",
   "modmenu.descTranslation.bactromod": "Лёгкий клиентский мод с полезными визуальными и игровыми улучшениями."

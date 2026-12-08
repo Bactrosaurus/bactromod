@@ -12,7 +12,14 @@ base {
 }
 
 repositories {
-    maven("https://maven.terraformersmc.com/releases/")
+    exclusiveContent {
+        forRepository {
+            maven("https://maven.terraformersmc.com/releases/")
+        }
+        filter {
+            includeGroup("com.terraformersmc")
+        }
+    }
 }
 
 dependencies {
@@ -23,7 +30,7 @@ dependencies {
 }
 
 tasks.processResources {
-    // Fabric Loader normalizes snapshots (26.4-snapshot-7 -> 26.4-alpha.7), so pre-release builds
+    // Fabric Loader normalizes snapshots (26.4-snapshot-10 -> 26.4-alpha.10), so pre-release builds
     // depend on the whole release line ("~26.4-"); a release such as 26.4 keeps "~26.4".
     val minecraftVersion = gradleProperty("minecraft_version")
     val minecraftDependency = if ('-' in minecraftVersion) "~${minecraftVersion.substringBefore('-')}-" else "~$minecraftVersion"

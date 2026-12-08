@@ -2,9 +2,15 @@
   "bactromod.options.title": "BactroMod-Einstellungen",
   "bactromod.options.search": "Suchen...",
 
+  "bactromod.options.category.lighting": "Beleuchtung",
+  "bactromod.options.category.fog": "Nebel",
+  "bactromod.options.category.overlays_and_items": "Overlays & Items",
+  "bactromod.options.category.other": "Sonstiges",
+
   "bactromod.options.itemScalingFactors": "Item-Skalierung",
   "bactromod.options.itemScalingFactors.desc": "Passt die Größe einzelner Items in der Egoperspektive an, damit sie weniger vom Bildschirm verdecken.",
   "bactromod.options.itemScalingFactors.itemDesc": "Skalierung von %s in der Egoperspektive.",
+  "bactromod.options.itemScalingFactors.resetAll": "Alle zurücksetzen",
 
   "bactromod.options.gammaMultiplier": "Helligkeitsverstärkung",
   "bactromod.options.gammaMultiplier.desc": "Steuert die zusätzliche Helligkeit der Welt. 1 verwendet die normale Beleuchtung; 15 sorgt für maximale Helligkeit.",
@@ -27,10 +33,10 @@
   "bactromod.options.powderSnowFog": "Pulverschneenebel",
   "bactromod.options.powderSnowFog.desc": "Blendet den Nebel im Pulverschnee ein oder aus.",
 
-  "bactromod.options.blindnessFog": "Blindheitseffekt",
+  "bactromod.options.blindnessFog": "Blindheitsnebel",
   "bactromod.options.blindnessFog.desc": "Blendet den Nebel des Blindheitseffekts ein oder aus.",
 
-  "bactromod.options.darknessFog": "Dunkelheitseffekt",
+  "bactromod.options.darknessFog": "Dunkelheitsnebel",
   "bactromod.options.darknessFog.desc": "Blendet den Nebel des Dunkelheitseffekts ein oder aus.",
 
   "bactromod.options.waterFog": "Wassernebel",
@@ -50,6 +56,12 @@
 
   "bactromod.options.totemOverlayPercentSize": "Größe des Totem-Overlays",
   "bactromod.options.totemOverlayPercentSize.desc": "Skaliert die Animation des Totems der Unsterblichkeit, die nach der Rettung durch ein Totem erscheint. 100 behält die normale Größe bei.",
+
+  "bactromod.options.spyglassOverlay": "Fernrohr-Overlay",
+  "bactromod.options.spyglassOverlay.desc": "Blendet das schwarze Rahmen-Overlay beim Blick durch ein Fernrohr ein oder aus.",
+
+  "bactromod.options.elderGuardianOverlay": "Großwächter-Overlay",
+  "bactromod.options.elderGuardianOverlay.desc": "Blendet die Großwächter-Erscheinung beim Erhalten von Abbaulähmung ein oder aus.",
 
   "modmenu.summaryTranslation.bactromod": "Eine schlanke clientseitige Mod mit nützlichen Grafik- und Spielanpassungen.",
   "modmenu.descTranslation.bactromod": "Eine schlanke clientseitige Mod mit nützlichen Grafik- und Spielanpassungen."
