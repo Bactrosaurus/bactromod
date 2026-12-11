@@ -53,7 +53,7 @@ Read live settings through `Config.get()`; persist changes with `Config.save()`.
 
 Add settings to `ConfigData` using `@BooleanOption` or `@IntegerOption(min, max)`; existing types need no manual UI registration. Keep separate annotations/builders for new data types rather than inspecting field types. Add `bactromod.options.<field>` and `bactromod.options.<field>.desc` translations in every language, matching official Minecraft terminology. Item scaling remains a separate map/UI path keyed by item description IDs.
 
-Preserve fullbright's change-triggered lightmap refresh before extraction and cubic blend afterward. Keep fire-overlay pose stacks balanced with `try/finally`. Shield translation (injector order 900) must precede item scaling (1000) at both item submissions. Recheck `FogEnvironment` subclasses, ordinals, local captures, and exact selectors after Minecraft upgrades.
+Preserve fullbright's change-triggered lightmap refresh before extraction and cubic blend afterward. Keep fire-overlay pose stacks balanced with `try/finally`. Shield translation (injector order 900) must precede item scaling (1000) at both item submissions. Keep `MixinFogRenderer` injecting before `RETURN` (after `FogData.shouldCreateBossFog` is set) so Sodium's `@At("RETURN")` `FogRendererMixin` captures the modified `FogData`. Recheck `FogEnvironment` subclasses, ordinals, local captures, and exact selectors after Minecraft upgrades.
 
 ## Verification
 
