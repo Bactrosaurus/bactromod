@@ -40,8 +40,7 @@ public abstract class MixinFogRenderer {
                     target = "Lnet/minecraft/client/renderer/fog/FogData;shouldCreateBossFog:Z",
                     opcode = Opcodes.PUTFIELD,
                     shift = At.Shift.AFTER
-            ),
-            expect = 1
+            )
     )
     private void applyFogToggles(
             CallbackInfoReturnable<FogData> cir,
