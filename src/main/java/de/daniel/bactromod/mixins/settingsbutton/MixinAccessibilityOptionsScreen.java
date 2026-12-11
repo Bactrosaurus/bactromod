@@ -23,20 +23,20 @@ public abstract class MixinAccessibilityOptionsScreen extends OptionsSubScreen {
     }
 
     @WrapOperation(method = "addOptions", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/OptionsList;addSmall([Lnet/minecraft/client/OptionInstance;)V"))
-    private void addSettingsButton(OptionsList list, OptionInstance<?>[] options, Operation<Void> original) {
+    private void addSettingsButton(OptionsList instance, OptionInstance<?>[] options, Operation<Void> original) {
         Button settingsButton = Button.builder(
                 Component.translatable("bactromod.options.title"),
                 _ -> this.minecraft.gui.setScreen(new ConfigScreen(this))
         ).build();
 
         if (options.length % 2 == 1) {
-            OptionInstance<?>[] paired = Arrays.copyOf(options, options.length - 1);
-            original.call(list, paired);
-            OptionInstance<?> last = options[options.length - 1];
-            list.addSmall(last.createButton(this.options), last, settingsButton);
+            OptionInstance<?>[] pairedOptions = Arrays.copyOf(options, options.length - 1);
+            original.call(instance, pairedOptions);
+            OptionInstance<?> lastOption = options[options.length - 1];
+            instance.addSmall(lastOption.createButton(this.options), lastOption, settingsButton);
         } else {
-            original.call(list, options);
-            list.addSmall(settingsButton, null);
+            original.call(instance, options);
+            instance.addSmall(settingsButton, null);
         }
     }
 }

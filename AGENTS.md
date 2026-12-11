@@ -47,6 +47,10 @@ Change versions in `gradle.properties`; retain expansion placeholders in `fabric
 
 Use four-space indentation, PascalCase classes, and camelCase methods/fields. Follow neighboring code; no formatter or linter is configured. Keep feature Mixins separate, named `Mixin<ExactVanillaClassName>`, annotated with `@Mixin`, and registered in `bactromod.mixins.json`. Prefer composable `@WrapOperation` hooks; call the wrapped operation unless intentionally replacing its behavior.
 
+- **Mixin handlers**: use descriptive verb-first `camelCase` names describing the mod's action (e.g., `hide*Overlay`, `offset*`, `scale*`, `apply*`, `modify*`, `bypass*`), avoiding vague verbs or nouns.
+- **Mixin parameters & `@Unique` members**: name `@WrapOperation` receivers `instance`, wrapped operations `original`, and `@Local` parameters to match their captured local name. Prefix `@Unique` fields and helper methods with `bactromod$`.
+- **General code**: prefer clear, unabbreviated identifiers (e.g., `descriptionId`, `registryPath`, `booleanOption`) and `create*` prefixes for UI/option factory methods. Do not rename `ConfigData` fields, as they map directly to JSON keys and translation keys.
+
 ## Configuration & Rendering Safeguards
 
 Read live settings through `Config.get()`; persist changes with `Config.save()`. Preserve temporary-file saves, malformed-JSON backups, and consumption-time clamping.
