@@ -38,17 +38,17 @@ public final class ConfigScreen extends OptionsSubScreen {
     private final Map<ConfigCategory, List<OptionInstance<?>>> categorizedOptions = new EnumMap<>(ConfigCategory.class);
 
     public ConfigScreen(Screen parentScreen) {
-        super(parentScreen, Minecraft.getInstance().options, text("title"));
+        super(parentScreen, Minecraft.getInstance().options, optionText("title"));
         ConfigData data = Config.get();
         for (Field field : ConfigData.class.getDeclaredFields()) {
-            BooleanOption boolOpt = field.getAnnotation(BooleanOption.class);
-            if (boolOpt != null) {
-                addOption(boolOpt.category(), booleanOption(field, data));
+            BooleanOption booleanOption = field.getAnnotation(BooleanOption.class);
+            if (booleanOption != null) {
+                addOption(booleanOption.category(), createBooleanOption(field, data));
                 continue;
             }
-            IntegerOption intOpt = field.getAnnotation(IntegerOption.class);
-            if (intOpt != null) {
-                addOption(intOpt.category(), integerOption(field, data, intOpt));
+            IntegerOption integerOption = field.getAnnotation(IntegerOption.class);
+            if (integerOption != null) {
+                addOption(integerOption.category(), createIntegerOption(field, data, integerOption));
             }
         }
     }
@@ -64,24 +64,24 @@ public final class ConfigScreen extends OptionsSubScreen {
             List<OptionInstance<?>> options = this.categorizedOptions.getOrDefault(category, List.of());
             if (options.isEmpty() && category != ConfigCategory.OVERLAYS_AND_ITEMS) continue;
 
-            this.list.addHeader(text(category.key()).withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD));
+            this.list.addHeader(optionText(category.key()).withStyle(ChatFormatting.UNDERLINE, ChatFormatting.BOLD));
             if (category == ConfigCategory.OVERLAYS_AND_ITEMS) {
-                addOptionsWithButton(options, itemScalingButton());
+                addOptionsWithButton(options, createItemScalingButton());
             } else {
                 this.list.addSmall(options.toArray(OptionInstance<?>[]::new));
             }
         }
     }
 
-    private Button itemScalingButton() {
+    private Button createItemScalingButton() {
         return Button.builder(
-                text("itemScalingFactors"),
+                optionText("itemScalingFactors"),
                 _ -> this.minecraft.gui.setScreen(new ItemScalingScreen(
                         this,
                         this.options,
-                        text("title").append(" - ").append(text("itemScalingFactors"))
+                        optionText("title").append(" - ").append(optionText("itemScalingFactors"))
                 ))
-        ).tooltip(Tooltip.create(text("itemScalingFactors.desc"))).build();
+        ).tooltip(Tooltip.create(optionText("itemScalingFactors.desc"))).build();
     }
 
     private void addOptionsWithButton(List<OptionInstance<?>> options, Button button) {
@@ -89,30 +89,30 @@ public final class ConfigScreen extends OptionsSubScreen {
         int count = options.size();
         if (count % 2 == 1) {
             this.list.addSmall(options.subList(0, count - 1).toArray(OptionInstance<?>[]::new));
-            OptionInstance<?> last = options.get(count - 1);
-            this.list.addSmall(last.createButton(this.options), last, button);
+            OptionInstance<?> lastOption = options.get(count - 1);
+            this.list.addSmall(lastOption.createButton(this.options), lastOption, button);
         } else {
             this.list.addSmall(options.toArray(OptionInstance<?>[]::new));
             this.list.addSmall(button, null);
         }
     }
 
-    private static OptionInstance<Boolean> booleanOption(Field field, ConfigData data) {
+    private static OptionInstance<Boolean> createBooleanOption(Field field, ConfigData data) {
         String name = field.getName();
         return OptionInstance.createBoolean(
-                key(name),
-                OptionInstance.cachedConstantTooltip(text(name + ".desc")),
+                optionKey(name),
+                OptionInstance.cachedConstantTooltip(optionText(name + ".desc")),
                 (Boolean) readField(field, data),
                 value -> writeField(field, data, value)
         );
     }
 
-    private static OptionInstance<Integer> integerOption(Field field, ConfigData data, IntegerOption option) {
+    private static OptionInstance<Integer> createIntegerOption(Field field, ConfigData data, IntegerOption option) {
         String name = field.getName();
         int initialValue = Math.clamp((Integer) readField(field, data), option.min(), option.max());
         return new OptionInstance<>(
-                key(name),
-                OptionInstance.cachedConstantTooltip(text(name + ".desc")),
+                optionKey(name),
+                OptionInstance.cachedConstantTooltip(optionText(name + ".desc")),
                 Options::genericValueLabel,
                 new OptionInstance.IntRange(option.min(), option.max()),
                 initialValue,
@@ -120,18 +120,24 @@ public final class ConfigScreen extends OptionsSubScreen {
         );
     }
 
-    private static OptionInstance<Integer> itemScalingOption(String displayDescId, List<String> descriptionIds, int value, ConfigData data, Runnable onChanged) {
+    private static OptionInstance<Integer> createItemScalingOption(
+            String displayDescriptionId,
+            List<String> descriptionIds,
+            int initialValue,
+            ConfigData data,
+            Runnable onChanged
+    ) {
         return new OptionInstance<>(
-                displayDescId,
+                displayDescriptionId,
                 OptionInstance.cachedConstantTooltip(Component.translatable(
-                        "bactromod.options.itemScalingFactors.itemDesc", Component.translatable(displayDescId))),
+                        "bactromod.options.itemScalingFactors.itemDesc", Component.translatable(displayDescriptionId))),
                 Options::genericValueLabel,
                 new OptionInstance.IntRange(1, 100),
-                Math.clamp(value, 1, 100),
-                newValue -> {
-                    for (String id : descriptionIds) {
-                        if (newValue == 100) data.itemScalingFactors.remove(id);
-                        else data.itemScalingFactors.put(id, newValue);
+                Math.clamp(initialValue, 1, 100),
+                value -> {
+                    for (String descriptionId : descriptionIds) {
+                        if (value == 100) data.itemScalingFactors.remove(descriptionId);
+                        else data.itemScalingFactors.put(descriptionId, value);
                     }
                     Config.save();
                     onChanged.run();
@@ -156,11 +162,11 @@ public final class ConfigScreen extends OptionsSubScreen {
         }
     }
 
-    private static MutableComponent text(String name) {
-        return Component.translatable(key(name));
+    private static MutableComponent optionText(String name) {
+        return Component.translatable(optionKey(name));
     }
 
-    private static String key(String name) {
+    private static String optionKey(String name) {
         return "bactromod.options." + name;
     }
 
@@ -181,13 +187,13 @@ public final class ConfigScreen extends OptionsSubScreen {
 
             for (Item item : BuiltInRegistries.ITEM) {
                 if (item == Items.AIR) continue;
-                String descId = item.getDescriptionId();
-                if (!seenIds.add(descId)) continue;
-                String path = BuiltInRegistries.ITEM.getKey(item).getPath();
-                addToGroup(groups, descId, path);
+                String descriptionId = item.getDescriptionId();
+                if (!seenIds.add(descriptionId)) continue;
+                String registryPath = BuiltInRegistries.ITEM.getKey(item).getPath();
+                addToGroup(groups, descriptionId, registryPath);
             }
-            data.itemScalingFactors.keySet().forEach(descId -> {
-                if (seenIds.add(descId)) addToGroup(groups, descId, descId);
+            data.itemScalingFactors.keySet().forEach(descriptionId -> {
+                if (seenIds.add(descriptionId)) addToGroup(groups, descriptionId, descriptionId);
             });
 
             groups.values().stream()
@@ -196,9 +202,9 @@ public final class ConfigScreen extends OptionsSubScreen {
                     .forEach(allItems::add);
         }
 
-        private static void addToGroup(Map<String, ItemGroup> groups, String descId, String path) {
-            String localizedName = Component.translatable(descId).getString();
-            groups.computeIfAbsent(localizedName, name -> new ItemGroup(descId, name)).add(descId, path);
+        private static void addToGroup(Map<String, ItemGroup> groups, String descriptionId, String registryPath) {
+            String localizedName = Component.translatable(descriptionId).getString();
+            groups.computeIfAbsent(localizedName, name -> new ItemGroup(descriptionId, name)).add(descriptionId, registryPath);
         }
 
         @Override
@@ -208,8 +214,8 @@ public final class ConfigScreen extends OptionsSubScreen {
             header.defaultCellSetting().alignHorizontallyCenter();
             header.addChild(new StringWidget(this.title, this.font));
 
-            EditBox searchBox = new EditBox(this.font, 200, 20, text("search"));
-            searchBox.setHint(text("search").setStyle(EditBox.SEARCH_HINT_STYLE));
+            EditBox searchBox = new EditBox(this.font, 200, 20, optionText("search"));
+            searchBox.setHint(optionText("search").setStyle(EditBox.SEARCH_HINT_STYLE));
             searchBox.setValue(this.searchFilter);
             searchBox.setResponder(query -> {
                 this.searchFilter = query;
@@ -234,7 +240,7 @@ public final class ConfigScreen extends OptionsSubScreen {
         @Override
         protected void addFooter() {
             LinearLayout footer = this.layout.addToFooter(LinearLayout.horizontal().spacing(8));
-            this.resetButton = footer.addChild(Button.builder(text("itemScalingFactors.resetAll"), _ -> this.resetAll()).build());
+            this.resetButton = footer.addChild(Button.builder(optionText("itemScalingFactors.resetAll"), _ -> this.resetAll()).build());
             footer.addChild(Button.builder(CommonComponents.GUI_DONE, _ -> this.onClose()).build());
             this.updateResetButton();
         }
@@ -270,30 +276,30 @@ public final class ConfigScreen extends OptionsSubScreen {
     }
 
     private static final class ItemGroup {
-        private final String displayDescId;
+        private final String displayDescriptionId;
         private final String localizedName;
         private final List<String> descriptionIds = new ArrayList<>();
         private final StringBuilder searchText = new StringBuilder();
 
-        ItemGroup(String displayDescId, String localizedName) {
-            this.displayDescId = displayDescId;
+        ItemGroup(String displayDescriptionId, String localizedName) {
+            this.displayDescriptionId = displayDescriptionId;
             this.localizedName = localizedName;
             this.searchText.append(localizedName.toLowerCase(Locale.ROOT));
         }
 
-        void add(String descId, String path) {
-            descriptionIds.add(descId);
-            searchText.append('\0').append(path.toLowerCase(Locale.ROOT))
-                    .append('\0').append(descId.toLowerCase(Locale.ROOT));
+        void add(String descriptionId, String registryPath) {
+            descriptionIds.add(descriptionId);
+            searchText.append('\0').append(registryPath.toLowerCase(Locale.ROOT))
+                    .append('\0').append(descriptionId.toLowerCase(Locale.ROOT));
         }
 
         ScalableItem toScalableItem(ConfigData data, Runnable onChanged) {
-            int initialScaling = descriptionIds.stream()
+            int initialScale = descriptionIds.stream()
                     .map(data.itemScalingFactors::get)
                     .filter(Objects::nonNull)
                     .findFirst()
                     .orElse(100);
-            OptionInstance<Integer> option = itemScalingOption(displayDescId, List.copyOf(descriptionIds), initialScaling, data, onChanged);
+            OptionInstance<Integer> option = createItemScalingOption(displayDescriptionId, List.copyOf(descriptionIds), initialScale, data, onChanged);
             return new ScalableItem(localizedName, searchText.toString(), option);
         }
     }
