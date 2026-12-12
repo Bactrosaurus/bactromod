@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(GameModeSwitcherScreen.class)
 public class MixinGameModeSwitcherScreen {
     @WrapOperation(method = "switchToHoveredGameMode(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/debug/GameModeSwitcherScreen$GameModeIcon;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/permissions/PermissionCheck;check(Lnet/minecraft/server/permissions/PermissionSet;)Z"))
-    private static boolean allows(PermissionCheck instance, PermissionSet permissionPredicate, Operation<Boolean> original) {
-        return Config.get().ignoreOpGamemodeSwitcher || original.call(instance, permissionPredicate);
+    private static boolean bypassPermissionCheck(PermissionCheck instance, PermissionSet permissions, Operation<Boolean> original) {
+        return Config.get().ignoreOpGamemodeSwitcher || original.call(instance, permissions);
     }
 }

@@ -17,14 +17,14 @@ public class MixinLightmapRenderStateExtractor {
     private boolean needsUpdate;
 
     @Unique
-    private int bactromod$gammaMultiplier = Integer.MIN_VALUE;
+    private int bactromod$lastGammaMultiplier = Integer.MIN_VALUE;
 
     @Inject(method = "extract", at = @At("HEAD"))
     private void refreshChangedBrightness(LightmapRenderState renderState, float partialTicks, CallbackInfo ci) {
         int gammaMultiplier = Math.clamp(Config.get().gammaMultiplier, 1, 15);
-        if (gammaMultiplier == bactromod$gammaMultiplier) return;
+        if (gammaMultiplier == bactromod$lastGammaMultiplier) return;
 
-        bactromod$gammaMultiplier = gammaMultiplier;
+        bactromod$lastGammaMultiplier = gammaMultiplier;
         needsUpdate = true;
     }
 
@@ -32,7 +32,7 @@ public class MixinLightmapRenderStateExtractor {
     private void applyBrightnessBoost(LightmapRenderState renderState, float partialTicks, CallbackInfo ci) {
         if (!renderState.needsUpdate || needsUpdate) return;
 
-        float strength = (bactromod$gammaMultiplier - 1) / 14.0F;
+        float strength = (bactromod$lastGammaMultiplier - 1) / 14.0F;
         strength *= strength * strength;
         if (strength == 0.0F) return;
 
