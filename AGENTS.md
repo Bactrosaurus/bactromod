@@ -20,7 +20,6 @@ Each package below lives under `mixins/features/`. Targets name vanilla classes;
 | Package | Vanilla target | Settings and behavior |
 | --- | --- | --- |
 | `fullbright` | `LightmapRenderStateExtractor` | `gammaMultiplier`: cubic ambient-color blend; 1 is vanilla, 15 fullbright. |
-| `nightvision` | `GameRenderer` | `nightVision=false` suppresses night-vision intensity. |
 | `nopumpkinblur` | `Hud` | `pumpkinBlur=false` hides the carved-pumpkin overlay. |
 | `lowfire` | `ScreenEffectRenderer` | `fireOffset`: first-person fire translation. |
 | `lowshield` | `FirstPersonHandsAndItemsRenderer` | `shieldOffset`: first-person shield translation. |

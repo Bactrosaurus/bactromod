@@ -11,7 +11,6 @@ BactroMod is a client-side Fabric mod for visual clarity and quality-of-life twe
 | Feature                         | Description                                                                                           |
 |---------------------------------|-------------------------------------------------------------------------------------------------------|
 | 🌟 **Fullbright**               | Adjustable brightness boost ranging from vanilla lighting to full brightness.                         |
-| 👁️ **Night vision cleanup**    | Suppresses the night vision effect.                                                                   |
 | 🎃 **Pumpkin blur toggle**      | Disables the carved-pumpkin overlay blur.                                                             |
 | 🔥 **Low fire**                 | Configurable first-person fire overlay offset.                                                        |
 | 🛡️ **Low shield**              | Configurable first-person shield render offset.                                                       |

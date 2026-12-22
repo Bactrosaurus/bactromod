@@ -12,9 +12,6 @@ public final class ConfigData {
     @IntegerOption(min = 1, max = 15, category = ConfigCategory.LIGHTING)
     public int gammaMultiplier = 15;
 
-    @BooleanOption(category = ConfigCategory.LIGHTING)
-    public boolean nightVision = true;
-
     @BooleanOption(category = ConfigCategory.FOG)
     public boolean atmosphericFog;
 
