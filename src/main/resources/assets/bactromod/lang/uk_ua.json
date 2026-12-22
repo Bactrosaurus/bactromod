@@ -51,9 +51,6 @@
   "bactromod.options.ignoreOpGamemodeSwitcher": "F3+F4 без прав",
   "bactromod.options.ignoreOpGamemodeSwitcher.desc": "Дозволяє відкривати й використовувати перемикач режиму гри за допомогою F3+F4 без прав.",
 
-  "bactromod.options.nightVision": "Нічне бачення",
-  "bactromod.options.nightVision.desc": "Визначає, чи відображається підсилення яскравості від ефекту нічного бачення.",
-
   "bactromod.options.totemOverlayPercentSize": "Розмір анімації тотема",
   "bactromod.options.totemOverlayPercentSize.desc": "Змінює розмір анімації тотема безсмертя, яка з'являється після порятунку тотемом. 100 зберігає стандартний розмір.",
 

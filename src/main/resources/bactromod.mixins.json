@@ -10,7 +10,6 @@
     "features.itemscaling.MixinFirstPersonHandsAndItemsRenderer",
     "features.lowfire.MixinScreenEffectRenderer",
     "features.lowshield.MixinFirstPersonHandsAndItemsRenderer",
-    "features.nightvision.MixinGameRenderer",
     "features.noopgmswitcher.MixinGameModeSwitcherScreen",
     "features.noopgmswitcher.MixinKeyboardHandler",
     "features.nopumpkinblur.MixinHud",

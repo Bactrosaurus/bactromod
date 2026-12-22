@@ -3,7 +3,7 @@
   "id": "bactromod",
   "version": "${version}",
   "name": "BactroMod",
-  "description": "A lightweight mod with some game optimizations and features.",
+  "description": "A lightweight client-side mod with useful visual and gameplay tweaks.",
   "authors": ["Bactrosaurus"],
   "contributors": ["FurnyGo", "Libreh"],
   "contact": {

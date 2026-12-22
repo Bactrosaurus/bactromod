@@ -51,9 +51,6 @@
   "bactromod.options.ignoreOpGamemodeSwitcher": "F3+F4 无需权限",
   "bactromod.options.ignoreOpGamemodeSwitcher.desc": "无需权限即可打开和使用 F3+F4 游戏模式切换器。",
 
-  "bactromod.options.nightVision": "夜视",
-  "bactromod.options.nightVision.desc": "控制是否显示夜视效果带来的亮度增强。",
-
   "bactromod.options.totemOverlayPercentSize": "不死图腾特效大小",
   "bactromod.options.totemOverlayPercentSize.desc": "调整不死图腾生效时显示的特效大小。100 保持原版大小。",
 

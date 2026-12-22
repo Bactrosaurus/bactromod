@@ -51,9 +51,6 @@
   "bactromod.options.ignoreOpGamemodeSwitcher": "F3+F4 sans permission",
   "bactromod.options.ignoreOpGamemodeSwitcher.desc": "Permet d'ouvrir et d'utiliser le sélecteur de mode de jeu avec F3+F4 sans permission.",
 
-  "bactromod.options.nightVision": "Vision nocturne",
-  "bactromod.options.nightVision.desc": "Détermine si l'augmentation de luminosité de l'effet Vision nocturne est affichée.",
-
   "bactromod.options.totemOverlayPercentSize": "Taille de la superposition du totem",
   "bactromod.options.totemOverlayPercentSize.desc": "Ajuste la taille de l'animation du totem d'immortalité affichée lorsqu'un totem vous sauve. 100 conserve la taille normale.",
 

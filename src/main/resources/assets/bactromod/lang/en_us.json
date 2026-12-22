@@ -51,9 +51,6 @@
   "bactromod.options.ignoreOpGamemodeSwitcher": "F3+F4 Without Permission",
   "bactromod.options.ignoreOpGamemodeSwitcher.desc": "Allows opening and using the F3+F4 game mode switcher without permission.",
 
-  "bactromod.options.nightVision": "Night Vision",
-  "bactromod.options.nightVision.desc": "Controls whether the brightness boost from the Night Vision effect is rendered.",
-
   "bactromod.options.totemOverlayPercentSize": "Totem Overlay Size",
   "bactromod.options.totemOverlayPercentSize.desc": "Scales the Totem of Undying animation shown after a totem saves you. 100 keeps the vanilla size.",
 
